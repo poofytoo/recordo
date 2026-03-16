@@ -1,0 +1,53 @@
+.capture-page h2 {
+  margin: 0 0 16px 0;
+}
+
+.capture-page-desc {
+  margin-bottom: 24px;
+  color: #aaa;
+}
+
+.capture-page-error {
+  color: #e74c3c;
+  margin-bottom: 16px;
+}
+
+.capture-page-btn {
+  padding: 14px 28px;
+  font-size: 16px;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.capture-page-btn-primary {
+  background: #333;
+}
+
+.capture-page-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.capture-page-btn-danger {
+  background: #e74c3c;
+}
+
+.capture-page-btn-secondary {
+  margin-left: 12px;
+  background: transparent;
+  color: #aaa;
+  border: 1px solid #555;
+}
+
+.capture-page-preview-wrap {
+  margin-bottom: 16px;
+}
+
+.capture-page-preview-video {
+  max-width: 100%;
+  max-height: 320px;
+  background: #000;
+  border-radius: 8px;
+}

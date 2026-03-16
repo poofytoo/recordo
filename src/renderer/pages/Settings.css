@@ -1,0 +1,115 @@
+.settings-page h2 {
+  margin: 0 0 24px 0;
+}
+
+.settings-section {
+  margin-bottom: 24px;
+}
+
+.settings-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settings-folder-path {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #aaa;
+}
+
+.settings-folder-path.empty {
+  color: #666;
+}
+
+.settings-btn {
+  padding: 8px 16px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.settings-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.settings-btn-secondary {
+  background: transparent;
+  color: #aaa;
+  border: 1px solid #555;
+}
+
+.settings-error {
+  margin-top: 8px;
+  color: #e74c3c;
+  font-size: 14px;
+}
+
+.settings-account-row {
+  margin-bottom: 0;
+}
+
+.settings-btn-signout {
+  background: transparent;
+  color: #aaa;
+  border: 1px solid #555;
+}
+
+.settings-btn-signout:hover {
+  color: #fff;
+  border-color: #888;
+}
+
+.settings-hint {
+  margin: 0;
+  font-size: 13px;
+  color: #888;
+}
+
+.settings-hint a.settings-link {
+  color: #6b9fff;
+  text-decoration: none;
+}
+
+.settings-hint a.settings-link:hover {
+  text-decoration: underline;
+}
+
+.settings-hint .settings-link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #6b9fff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.settings-hint .settings-link-button:hover {
+  text-decoration: underline;
+}
+
+.settings-select {
+  min-width: 240px;
+  padding: 8px 12px;
+  background: #2a2a2a;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.settings-mic-hint {
+  margin-top: 4px;
+  margin-bottom: 8px;
+}

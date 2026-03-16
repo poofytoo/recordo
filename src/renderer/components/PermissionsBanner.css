@@ -1,0 +1,49 @@
+.permissions-banner {
+  padding: 12px;
+  margin-bottom: 16px;
+  background: rgba(230, 76, 60, 0.15);
+  border: 1px solid rgba(230, 76, 60, 0.4);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.permissions-banner-title {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.permissions-banner-item {
+  margin-bottom: 8px;
+}
+
+.permissions-banner-description {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.permissions-banner-item:last-child {
+  margin-bottom: 0;
+}
+
+.permissions-banner-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.permissions-banner-btn {
+  padding: 2px 8px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.permissions-banner-btn-secondary {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+}

@@ -1,0 +1,15 @@
+.recording-active-page h2 {
+  margin: 0 0 8px 0;
+}
+
+.recording-active-page-toolbar {
+  margin-bottom: 16px;
+}
+
+.recording-active-page-preview-video {
+  display: block;
+  max-width: 100%;
+  max-height: 280px;
+  width: auto;
+  height: auto;
+}

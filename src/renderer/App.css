@@ -1,0 +1,14 @@
+.app-electron-only-message {
+  padding: 40px;
+  text-align: center;
+  max-width: 400px;
+}
+
+.app-electron-only-message p {
+  margin: 0;
+}
+
+.app-loading {
+  padding: 40px;
+  text-align: center;
+}

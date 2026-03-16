@@ -1,0 +1,21 @@
+body.toolbar-window,
+body.toolbar-window #root {
+  overflow: hidden;
+  height: 100%;
+  margin: 0;
+}
+
+.toolbar-page {
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  min-height: 100%;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.toolbar-page-error {
+  font-size: 11px;
+  color: #e74c3c;
+  padding: 8px;
+}

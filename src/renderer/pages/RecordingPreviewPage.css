@@ -1,0 +1,61 @@
+.preview-page h2 {
+  margin: 0 0 16px 0;
+}
+
+.preview-page-video-wrap {
+  margin-bottom: 16px;
+}
+
+.preview-page-video {
+  max-width: 100%;
+  max-height: 400px;
+  background: #000;
+  border-radius: 8px;
+}
+
+.preview-page-error {
+  color: #e74c3c;
+  margin-bottom: 12px;
+}
+
+.preview-page-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.preview-page-btn {
+  padding: 12px 24px;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.preview-page-btn-save,
+.preview-page-btn-drive,
+.preview-page-btn-open {
+  background: #333;
+}
+
+.preview-page-btn-save.saved,
+.preview-page-btn-drive.saved {
+  background: #2ecc71;
+}
+
+.preview-page-btn-save:disabled,
+.preview-page-btn-drive:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.preview-page-btn-secondary {
+  background: transparent;
+  color: #aaa;
+  border: 1px solid #555;
+}
+
+.preview-page-empty {
+  color: #888;
+}

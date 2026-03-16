@@ -1,0 +1,37 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-page h1 {
+  margin: 0 0 8px 0;
+}
+
+.login-page-subtitle {
+  color: #888;
+  margin-bottom: 24px;
+}
+
+.login-page-error {
+  color: #e74c3c;
+  margin-bottom: 16px;
+}
+
+.login-page-btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  background: #4285f4;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login-page-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

@@ -1,0 +1,182 @@
+.recordings-page h2 {
+  margin: 0 0 24px 0;
+}
+
+.recordings-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #333;
+}
+
+.recordings-tabs {
+  display: flex;
+  gap: 0;
+}
+
+.recordings-tab {
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.recordings-tab:hover {
+  color: #ccc;
+}
+
+.recordings-tab.active {
+  color: #fff;
+  border-bottom-color: #6b9fff;
+}
+
+.recordings-sync-btn {
+  padding: 6px 12px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: transparent;
+  color: #888;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.recordings-sync-btn:hover:not(:disabled) {
+  color: #fff;
+  border-color: #888;
+}
+
+.recordings-sync-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.recordings-empty {
+  color: #888;
+}
+
+.recordings-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recordings-item-wrapper {
+  border-bottom: 1px solid #333;
+}
+
+.recordings-item {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.recordings-thumb-wrap {
+  position: relative;
+  width: 120px;
+  height: 68px;
+  min-width: 120px;
+  min-height: 68px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #222;
+}
+
+.recordings-thumb-video {
+  display: block;
+}
+
+.recordings-thumb {
+  width: 120px;
+  height: 68px;
+  min-width: 120px;
+  min-height: 68px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+}
+
+.recordings-thumb-placeholder {
+  position: absolute;
+  inset: 0;
+  background: #222;
+}
+
+.recordings-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.recordings-item-name {
+  font-weight: 500;
+}
+
+.recordings-item-date {
+  font-size: 12px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.recordings-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recordings-play-btn,
+.recordings-open-btn,
+.recordings-delete-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.recordings-play-btn {
+  background: #333;
+  color: #fff;
+}
+
+.recordings-open-btn {
+  background: transparent;
+  color: #888;
+  border: 1px solid #555;
+}
+
+.recordings-open-btn:hover {
+  color: #fff;
+  border-color: #888;
+}
+
+.recordings-delete-btn {
+  background: transparent;
+  color: #888;
+  border: 1px solid #555;
+}
+
+.recordings-delete-btn:hover {
+  color: #e74c3c;
+  border-color: #e74c3c;
+}
+
+.recordings-preview {
+  margin-top: 0;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  background: #222;
+  border-radius: 8px;
+}
+
+.recordings-preview video {
+  max-width: 100%;
+  max-height: 400px;
+  display: block;
+}

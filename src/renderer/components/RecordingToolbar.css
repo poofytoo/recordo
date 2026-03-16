@@ -1,0 +1,144 @@
+/* Shared toolbar: floating window and embedded in main window */
+.recording-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.recording-toolbar--float {
+  min-height: 100%;
+  min-width: 100%;
+  background: rgba(30, 30, 30, 0.95);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.recording-toolbar--embedded {
+  background: rgba(30, 30, 30, 0.92);
+  border-radius: 10px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.recording-toolbar-dot {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e74c3c;
+  animation: recording-toolbar-pulse 1.5s ease-in-out infinite;
+  margin: 0 8px 0 0;
+}
+
+.recording-toolbar-timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  color: #ccc;
+  min-width: 3.5em;
+  margin-right: 8px;
+}
+
+.recording-toolbar--float .recording-toolbar-timer {
+  -webkit-app-region: no-drag;
+}
+
+.recording-toolbar--float .recording-toolbar-dot {
+  -webkit-app-region: no-drag;
+  margin-left: 10px;
+}
+
+@keyframes recording-toolbar-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.recording-toolbar-grippy {
+  -webkit-app-region: drag;
+  margin: 2px 0 0 8px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 3px;
+  align-items: center;
+  justify-items: center;
+  padding: 6px 4px;
+  cursor: grab;
+}
+
+.recording-toolbar-grippy-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.recording-toolbar-visualizer-wrap {
+  flex-shrink: 0;
+  padding: 0 8px;
+}
+
+.recording-toolbar--float .recording-toolbar-visualizer-wrap {
+  -webkit-app-region: no-drag;
+}
+
+.recording-toolbar-visualizer,
+.recording-toolbar-visualizer-muted {
+  display: block;
+  width: 56px;
+  height: 24px;
+  border-radius: 4px;
+  background: rgba(20, 20, 20, 0.9);
+}
+
+.recording-toolbar-visualizer-muted {
+  background: rgba(40, 40, 40, 0.6);
+}
+
+.recording-toolbar-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.recording-toolbar--float .recording-toolbar-buttons {
+  padding: 10px 14px;
+  -webkit-app-region: no-drag;
+}
+
+.recording-toolbar-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #444;
+  color: #e0e0e0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.recording-toolbar--float .recording-toolbar-btn {
+  -webkit-app-region: no-drag;
+}
+
+.recording-toolbar-btn.active {
+  background: #555;
+}
+
+.recording-toolbar-btn-stop {
+  background: #2ecc71;
+  color: #fff;
+}
+
+.recording-toolbar-btn-delete {
+  background: #e74c3c;
+  color: #fff;
+}
