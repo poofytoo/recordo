@@ -5,8 +5,8 @@
 
 import { BrowserWindow, desktopCapturer, ipcMain } from 'electron';
 import path from 'path';
-import { pathToFileURL } from 'url';
 import { IPC } from '../../shared/constants';
+import { PRODUCTION_APP_PORT } from '../server/productionServer';
 
 const isDev = process.env.NODE_ENV === 'development' || process.env.ELECTRON_LOAD_DEV === '1';
 
@@ -69,9 +69,7 @@ export function openCapturePicker(sources: PickerSource[]): Promise<string> {
     if (isDev) {
       pickerWindow.loadURL('http://localhost:5173/#/picker');
     } else {
-      // loadFile() ignores the hash option; use loadURL with file URL so #/picker is applied
-      const indexPath = path.join(__dirname, '../../../renderer/index.html');
-      pickerWindow.loadURL(pathToFileURL(indexPath).href + '#/picker');
+      pickerWindow.loadURL(`http://127.0.0.1:${PRODUCTION_APP_PORT}/#/picker`);
     }
 
     pickerWindow.on('closed', () => {

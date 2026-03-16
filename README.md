@@ -67,6 +67,7 @@ Copy `.env.example` to `.env` and set:
 2. Create an OAuth 2.0 Client ID:
    - For "Desktop app": no redirect URI to configure; Google allows localhost redirects for desktop.
    - For "Web application": add authorized redirect URI: `http://localhost:3847/callback`.
+   - **Authorized JavaScript origins**: add `http://localhost:5173` (dev) and **`http://localhost:3848`** (release). The packaged app serves the UI from port 3848 so the Google Drive folder picker works; without `http://localhost:3848`, folder selection in Settings can fail with a Google 500 error.
 3. Copy the Client ID into `.env` as `GOOGLE_CLIENT_ID`.
 4. The app runs a small HTTP server on port 3847 for the OAuth callback; ensure that port is free when signing in.
 5. **Google Drive (optional)**: To use “Save to Google Drive” and the Drive folder picker in Settings, the OAuth scopes include Drive. If you were already signed in before Drive was added, sign out and sign in again to grant Drive access.
@@ -75,7 +76,7 @@ Copy `.env.example` to `.env` and set:
 
 To build a distributable app (e.g. for macOS):
 
-1. **Ensure `.env` exists** (copy from `.env.example` and set `GOOGLE_CLIENT_ID`). The release build copies `.env` into the app so sign-in works in the built app.
+1. **Ensure `.env` exists** (copy from `.env.example` and set `GOOGLE_CLIENT_ID`). The release build copies `.env` into the app so sign-in works in the built app. Ensure your OAuth client has **Authorized JavaScript origin** `http://localhost:3848` so the Google Drive folder picker works in the built app.
 
 2. **Install dependencies** (including `electron-builder`):
    ```bash

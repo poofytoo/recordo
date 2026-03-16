@@ -12,8 +12,10 @@
   }
 })();
 
+import path from 'path';
 import { app, ipcMain, session, shell } from 'electron';
 import { createMainWindow, getMainWindow, focusMainWindow, getAppIconAsNativeImage } from './windows/mainWindow';
+import { startProductionServer } from './server/productionServer';
 import { setupTray } from './windows/tray';
 import { registerAuthHandlers } from './services/auth/googleAuth';
 import { registerSettingsHandlers } from './services/storage/settingsStore';
@@ -57,8 +59,13 @@ app.whenReady().then(async () => {
     const dockIcon = getAppIconAsNativeImage();
     if (dockIcon && !dockIcon.isEmpty()) app.dock.setIcon(dockIcon);
   }
+  const isDev = process.env.NODE_ENV === 'development' || process.env.ELECTRON_LOAD_DEV === '1';
+  if (!isDev) {
+    const rendererRoot = path.join(app.getAppPath(), 'dist', 'renderer');
+    await startProductionServer(rendererRoot);
+  }
   createMainWindow();
-setupTray();
+  setupTray();
 });
 
 app.on('window-all-closed', () => {

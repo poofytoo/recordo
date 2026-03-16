@@ -4,8 +4,8 @@
 
 import { ipcMain, BrowserWindow } from 'electron';
 import path from 'path';
-import { pathToFileURL } from 'url';
 import { IPC } from '../../../shared/constants';
+import { PRODUCTION_APP_PORT } from '../../server/productionServer';
 
 let toolbarWindow: BrowserWindow | null = null;
 let recordingTarget: Electron.WebContents | null = null;
@@ -36,9 +36,7 @@ function createToolbarWindow(): BrowserWindow {
   if (isDev) {
     toolbarWindow.loadURL('http://localhost:5173/#/toolbar');
   } else {
-    // __dirname is .../dist/main/main/services/recording → need ../../../../renderer
-    const indexPath = path.join(__dirname, '../../../../renderer/index.html');
-    toolbarWindow.loadURL(pathToFileURL(indexPath).href + '#/toolbar');
+    toolbarWindow.loadURL(`http://127.0.0.1:${PRODUCTION_APP_PORT}/#/toolbar`);
   }
 
   toolbarWindow.on('closed', () => {

@@ -49,7 +49,7 @@ export function RecordingPreviewPage({ onNavigate, onUnsavedChange }: RecordingP
 
   const handleSaveToGoogleDrive = async () => {
     const blob = (window as unknown as { __previewBlob?: Blob }).__previewBlob;
-    if (!blob || savingLocal || savingDrive) return;
+    if (!blob || savingLocal || savingDrive || !savedLocally) return;
     setSaveError(null);
     setSavingDrive(true);
     try {
@@ -89,15 +89,24 @@ export function RecordingPreviewPage({ onNavigate, onUnsavedChange }: RecordingP
               type="button"
               className={cx('preview-page-btn', 'preview-page-btn-drive', { saved: savedToGoogleDrive })}
               onClick={handleSaveToGoogleDrive}
-              disabled={savingDrive || savedToGoogleDrive}
-              title={savedToGoogleDrive ? 'Saved to Google Drive' : 'Upload (save to Google Drive)'}
+              disabled={savingDrive || savedToGoogleDrive || !savedLocally}
+              title={
+                !savedLocally
+                  ? 'Save to your computer first to enable Google Drive upload'
+                  : savedToGoogleDrive
+                    ? 'Saved to Google Drive'
+                    : 'Upload (save to Google Drive)'
+              }
             >
               {savedToGoogleDrive ? '✓ Saved to Google Drive' : savingDrive ? 'Uploading…' : 'Save to Google Drive'}
             </button>
             <button type="button" className="preview-page-btn preview-page-btn-secondary" onClick={() => onNavigate('home')}>
-              Back to Home
+              Record Again
             </button>
           </div>
+          <p className="preview-page-note">
+            Note: To upload to Google Drive, you must first save the recording to your computer.
+          </p>
         </>
       )}
       {!blobUrl && <p className="preview-page-empty">No recording to preview.</p>}

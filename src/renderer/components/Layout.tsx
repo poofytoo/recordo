@@ -5,7 +5,7 @@ import { PermissionsBanner } from './PermissionsBanner';
 import './Layout.css';
 
 // Logo from project assets/ (small icon next to title)
-import recordoLogo from '@assets/recordo-logo.png';
+import recordoLogo from '@assets/recordo-logo.png'; 
 
 interface LayoutProps {
   currentRoute: Route;

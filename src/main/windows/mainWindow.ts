@@ -6,6 +6,7 @@ import { app, BrowserWindow, nativeImage, type NativeImage } from 'electron';
 import path from 'path';
 import fs from 'fs';
 import { Icns } from '@fiahfy/icns';
+import { PRODUCTION_APP_PORT } from '../server/productionServer';
 
 const isDev = process.env.NODE_ENV === 'development' || process.env.ELECTRON_LOAD_DEV === '1';
 
@@ -122,7 +123,7 @@ export function createMainWindow(): BrowserWindow {
     mainWindow.loadURL('http://localhost:5173');
     mainWindow.webContents.openDevTools();
   } else {
-    mainWindow.loadFile(path.join(__dirname, '../../../renderer/index.html'));
+    mainWindow.loadURL(`http://127.0.0.1:${PRODUCTION_APP_PORT}/`);
   }
 
   mainWindow.once('ready-to-show', () => {
